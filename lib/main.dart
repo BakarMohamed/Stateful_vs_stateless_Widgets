@@ -15,8 +15,16 @@ void main() {
   );
 }
 
-class DicePage extends StatelessWidget {
+class DicePage extends StatefulWidget {
+   
+
   @override
+  State<DicePage> createState() => _DicePageState();
+}
+
+class _DicePageState extends State<DicePage> {
+int LeftDiceNumber = 2;
+   @override
   Widget build(BuildContext context) {
     return Center (
       child:
@@ -26,10 +34,13 @@ class DicePage extends StatelessWidget {
         Expanded(
           child:TextButton(
             onPressed:() {
-              print('Left Butoon got pressed');
+              setState(() {
+                LeftDiceNumber = 6;
+                print('diceNumber = $LeftDiceNumber');
+              });
             },
           
-           child:Image.asset('images/dice1.png'),
+           child:Image.asset('images/dice$LeftDiceNumber.png'),
           ),
           
 
@@ -51,3 +62,7 @@ class DicePage extends StatelessWidget {
     );
   }
 }
+
+
+
+
